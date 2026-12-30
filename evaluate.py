@@ -9,6 +9,11 @@ evaluate.py - Évaluation du moteur (BM25 vs TF-IDF).
 Étape 2 :  python evaluate.py
     Calcule P@5, P@10, R@10, MAP, nDCG@10, MRR et le temps de réponse moyen.
     Écrit results_par_requete.csv et affiche un tableau Markdown pour le rapport.
+
+Étape 3 (bonus) :  python evaluate.py --perso
+    Évalue la personnalisation par simulation : 1 ou 2 documents pertinents servent de
+    "clics passés" pour construire le profil, et on mesure le classement des autres
+    documents pertinents avec et sans personnalisation.
 """
 import csv
 import json
@@ -50,11 +55,54 @@ def metrics(ranked_titles, relevant):
     }
 
 
+def run_perso(engine, queries):
+    """Évaluation simulée de la personnalisation (collection résiduelle : les clics sont retirés)."""
+    title2id = {norm(d["title"]): i for i, d in enumerate(engine.docs)}
+    configs = {
+        "Sans personnalisation": None,
+        "Reclassement (alpha=0,7)": dict(alpha=0.7, expand=False),
+        "Reclassement + expansion": dict(alpha=0.7, expand=True),
+    }
+    for n_clicks in (1, 2):
+        agg = {c: {} for c in configs}
+        used = 0
+        for q in queries:
+            ids = [title2id[norm(t)] for t in q["relevant"] if norm(t) in title2id]
+            if len(ids) < n_clicks + 2:  # il faut au moins 2 documents pertinents restants
+                continue
+            clicked = ids[:n_clicks]
+            clicked_set = set(clicked)
+            rest = [engine.docs[i]["title"] for i in ids[n_clicks:]]
+            profile = engine.build_profile(clicked)
+            used += 1
+            for name, cfg in configs.items():
+                if cfg is None:
+                    res = engine.search(q["query"], "bm25", 100 + n_clicks)
+                else:
+                    res = engine.search_personalized(q["query"], profile, "bm25", 100 + n_clicks, **cfg)
+                ranked = [engine.docs[i]["title"] for i, _ in res if i not in clicked_set][:100]
+                for key, v in metrics(ranked, rest).items():
+                    agg[name][key] = agg[name].get(key, 0) + v
+        print(f"\n### {n_clicks} clic(s) simulé(s) - {used} requêtes évaluables\n")
+        if not used:
+            print("Aucune requête avec assez de documents pertinents.")
+            continue
+        print("| Configuration | P@10 | R@10 | MAP | nDCG@10 |")
+        print("|---|---|---|---|---|")
+        for name in configs:
+            a = {k: v / used for k, v in agg[name].items()}
+            print(f"| {name} | {a['P@10']:.3f} | {a['R@10']:.3f} | {a['AP']:.3f} | {a['nDCG@10']:.3f} |")
+
+
 def main():
     engine = SearchEngine(load_corpus("data/corpus.jsonl"))
     with open("queries.json", encoding="utf-8") as f:
         queries = json.load(f)
     titles_in_corpus = {norm(d["title"]) for d in engine.docs}
+
+    if "--perso" in sys.argv:
+        run_perso(engine, queries)
+        return
 
     if "--pool" in sys.argv:
         for q in queries:

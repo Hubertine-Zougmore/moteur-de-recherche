@@ -1,5 +1,6 @@
 """
-engine.py - Cœur du moteur de recherche : prétraitement, index inversé, BM25 et TF-IDF (cosinus).
+engine.py - Cœur du moteur de recherche : prétraitement, index inversé, BM25 et TF-IDF (cosinus),
+avec une extension de personnalisation par profil utilisateur (retour de pertinence de type Rocchio).
 """
 import json
 import math
@@ -69,12 +70,20 @@ class SearchEngine:
                 sq[i] += ((1 + math.log(tf)) * idf) ** 2
         self.norms = [math.sqrt(x) or 1.0 for x in sq]
 
+        # vecteurs TF-IDF normalisés (utilisés pour construire les profils utilisateur)
+        self.vectors = [dict() for _ in range(self.N)]
+        for term, postings in self.index.items():
+            idf = math.log(self.N / len(postings))
+            for i, tf in postings.items():
+                self.vectors[i][term] = (1 + math.log(tf)) * idf / self.norms[i]
+
     @property
     def vocab_size(self):
         return len(self.index)
 
-    def search(self, query, model="bm25", k=10):
-        terms = Counter(tokenize(query))
+    # ------------------------------------------------------------------ recherche de base
+    def _score(self, terms, model):
+        """terms : Counter {terme racinisé: fréquence dans la requête} -> dict {id_doc: score}."""
         scores = defaultdict(float)
         for term, qtf in terms.items():
             postings = self.index.get(term)
@@ -91,8 +100,48 @@ class SearchEngine:
                 wq = (1 + math.log(qtf)) * idf
                 for i, tf in postings.items():
                     scores[i] += wq * (1 + math.log(tf)) * idf / self.norms[i]
-        ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:k]
-        return ranked  # liste de (id_doc, score)
+        return scores
+
+    def search(self, query, model="bm25", k=10):
+        scores = self._score(Counter(tokenize(query)), model)
+        return sorted(scores.items(), key=lambda x: x[1], reverse=True)[:k]  # [(id_doc, score)]
+
+    # ------------------------------------------------------------------ personnalisation
+    def build_profile(self, doc_ids):
+        """Profil utilisateur = centre (moyenne normalisée) des vecteurs TF-IDF des documents retenus."""
+        prof = defaultdict(float)
+        for i in doc_ids:
+            for t, w in self.vectors[i].items():
+                prof[t] += w
+        n = math.sqrt(sum(w * w for w in prof.values())) or 1.0
+        return {t: w / n for t, w in prof.items()}
+
+    def profile_terms(self, profile, n=8):
+        """Les n termes (racines) les plus pondérés du profil."""
+        return [t for t, _ in sorted(profile.items(), key=lambda x: x[1], reverse=True)[:n]]
+
+    def search_personalized(self, query, profile, model="bm25", k=10, alpha=0.7,
+                            expand=False, n_expand=3, pool=200):
+        """
+        1) (option) expansion de la requête avec les n_expand premiers termes du profil ;
+        2) classement de base (BM25 ou TF-IDF) sur les `pool` meilleurs documents ;
+        3) reclassement : score = alpha * score_base_normalisé + (1 - alpha) * cosinus(profil, document).
+        Sans profil, le résultat est identique à la recherche non personnalisée.
+        """
+        terms = Counter(tokenize(query))
+        if profile and expand:
+            for t in self.profile_terms(profile, n_expand):
+                terms[t] += 1
+        scores = self._score(terms, model)
+        base = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:pool]
+        if not profile or not base:
+            return base[:k]
+        top = base[0][1] or 1.0
+        cos = {i: sum(w * profile.get(t, 0.0) for t, w in self.vectors[i].items()) for i, _ in base}
+        cmax = max(cos.values()) or 1.0
+        fused = [(i, alpha * s / top + (1 - alpha) * cos[i] / cmax) for i, s in base]
+        fused.sort(key=lambda x: x[1], reverse=True)
+        return fused[:k]
 
 
 def snippet(text, query, width=300):

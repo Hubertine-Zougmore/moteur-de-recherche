@@ -1,14 +1,141 @@
 [
-  {"id": "q1",  "query": "histoire de l'indépendance de la Haute-Volta", "relevant": []},
-  {"id": "q2",  "query": "Thomas Sankara révolution", "relevant": []},
-  {"id": "q3",  "query": "culture du coton", "relevant": []},
-  {"id": "q4",  "query": "festival de cinéma à Ouagadougou", "relevant": []},
-  {"id": "q5",  "query": "langues parlées au Burkina Faso", "relevant": []},
-  {"id": "q6",  "query": "université de Ouagadougou", "relevant": []},
-  {"id": "q7",  "query": "climat et saisons au Sahel", "relevant": []},
-  {"id": "q8",  "query": "économie et mines d'or", "relevant": []},
-  {"id": "q9",  "query": "Bobo-Dioulasso patrimoine et musique", "relevant": []},
-  {"id": "q10", "query": "système éducatif burkinabè", "relevant": []},
-  {"id": "q11", "query": "paludisme et santé publique", "relevant": []},
-  {"id": "q12", "query": "équipe nationale de football les Étalons", "relevant": []}
+  {
+    "id": "q1",
+    "query": "histoire de l'indépendance de la Haute-Volta",
+    "relevant": [
+      "Haute-Volta (colonie)",
+      "République de Haute-Volta",
+      "Célestine Ouezzin Coulibaly",
+      "Fédération du Mali"
+    ]
+  },
+  {
+    "id": "q2",
+    "query": "Thomas Sankara révolution",
+    "relevant": [
+      "Thomas Sankara",
+      "Capitaine Thomas Sankara",
+      "Sankara",
+      "Sankarisme",
+      "Procès Thomas Sankara",
+      "Première révolution burkinabè",
+      "Comités de défense de la révolution (Burkina Faso)",
+      "Mémorial Thomas-Sankara"
+    ]
+  },
+  {
+    "id": "q3",
+    "query": "culture du coton",
+    "relevant": [
+      "Coton",
+      "Histoire de la culture du coton en Afrique subsaharienne",
+      "Histoire de la culture du coton",
+      "Coton Bt",
+      "Agriculture au Burkina Faso",
+      "Société burkinabè des fibres textiles"
+    ]
+  },
+  {
+    "id": "q4",
+    "query": "festival de cinéma à Ouagadougou",
+    "relevant": [
+      "Festival panafricain du cinéma et de la télévision de Ouagadougou",
+      "Festival de cinéma africain de Ouagadougou 1969",
+      "Festival de cinéma africain de Ouagadougou 1970",
+      "Festival panafricain du cinéma de Ouagadougou 1972",
+      "Festival panafricain du cinéma de Ouagadougou 1973",
+      "Festival panafricain du cinéma de Ouagadougou 1979",
+      "Festival panafricain du cinéma et de la télévision de Ouagadougou 1991",
+      "Festival panafricain du cinéma et de la télévision de Ouagadougou 2017",
+      "Festival panafricain du cinéma et de la télévision de Ouagadougou 2019",
+      "Cinéma africain",
+      "Étalon de Yennenga",
+      "Marché international du cinéma et de l’audiovisuel africain"
+    ]
+  },
+  {
+    "id": "q5",
+    "query": "langues parlées au Burkina Faso",
+    "relevant": [
+      "Langues au Burkina Faso",
+      "Voltaïque"
+    ]
+  },
+  {
+    "id": "q6",
+    "query": "université de Ouagadougou",
+    "relevant": [
+      "Université de Ouagadougou",
+      "Université Thomas-Sankara",
+      "Université Nazi-Boni",
+      "Université Norbert-Zongo",
+      "Burkina institute of technology",
+      "Système éducatif au Burkina Faso"
+    ]
+  },
+  {
+    "id": "q7",
+    "query": "climat et saisons au Sahel",
+    "relevant": [
+      "Sahel",
+      "Mousson",
+      "Climat de l'Afrique",
+      "Géographie du Burkina Faso",
+      "Sécheresse sahélienne de 2012",
+      "Changement climatique en Afrique"
+    ]
+  },
+  {
+    "id": "q8",
+    "query": "économie et mines d'or",
+    "relevant": [
+      "Société des mines du Liptako",
+      "Exploitation aurifère au Burkina Faso",
+      "Société de participation minière du Burkina Faso",
+      "Bureau des Mines et de la Géologie du Burkina",
+      "Histoire des mines d'or",
+      "SEMAFO",
+      "Boungou (Fada N'Gourma)"
+    ]
+  },
+  {
+    "id": "q9",
+    "query": "Bobo-Dioulasso patrimoine et musique",
+    "relevant": [
+      "Musée communal Sogossira Sanon",
+      "Bobo Fête la Musique",
+      "Maison de la culture de Bobo-Dioulasso",
+      "Festival de musique Allons à Bobo",
+      "Musique au Burkina Faso",
+      "Culture du Burkina Faso",
+      "Liste du patrimoine mondial au Burkina Faso"
+    ]
+  },
+  {
+    "id": "q10",
+    "query": "système éducatif burkinabè",
+    "relevant": [
+      "Système éducatif au Burkina Faso",
+      "Université de Ouagadougou"
+    ]
+  },
+  {
+    "id": "q11",
+    "query": "paludisme et santé publique",
+    "relevant": [
+      "Santé au Burkina Faso",
+      "Centre Muraz"
+    ]
+  },
+  {
+    "id": "q12",
+    "query": "équipe nationale de football les Étalons",
+    "relevant": [
+      "Équipe du Burkina Faso de football",
+      "Bertrand Traoré",
+      "Hervé Koffi",
+      "Issoufou Dayo",
+      "Brama Traoré"
+    ]
+  }
 ]
