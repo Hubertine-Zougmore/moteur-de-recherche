@@ -82,22 +82,31 @@ class SearchEngine:
         return len(self.index)
 
     # ------------------------------------------------------------------ recherche de base
-    def _score(self, terms, model):
-        """terms : Counter {terme racinisé: fréquence dans la requête} -> dict {id_doc: score}."""
+    def _score(self, terms, model, extra=None):
+        """
+        terms : Counter {terme racinisé: fréquence dans la requête}
+        extra : dict {terme: poids} des termes d'expansion (poids 1 = autant que les termes de la requête)
+        -> dict {id_doc: score}
+        """
+        extra = extra or {}
+        all_terms = list(terms) + [t for t in extra if t not in terms]
         scores = defaultdict(float)
-        for term, qtf in terms.items():
+        for term in all_terms:
+            qtf = terms.get(term, 0)
+            w_extra = extra.get(term, 0.0)
             postings = self.index.get(term)
             if not postings:
                 continue
             df = len(postings)
             if model == "bm25":
+                w = (1.0 if qtf else 0.0) + w_extra
                 idf = math.log(1 + (self.N - df + 0.5) / (df + 0.5))
                 for i, tf in postings.items():
                     norm = self.k1 * (1 - self.b + self.b * self.doc_len[i] / self.avgdl)
-                    scores[i] += idf * tf * (self.k1 + 1) / (tf + norm)
+                    scores[i] += w * idf * tf * (self.k1 + 1) / (tf + norm)
             else:  # TF-IDF avec similarité cosinus
                 idf = math.log(self.N / df)
-                wq = (1 + math.log(qtf)) * idf
+                wq = ((1 + math.log(qtf)) if qtf else 0.0) * idf + w_extra * idf
                 for i, tf in postings.items():
                     scores[i] += wq * (1 + math.log(tf)) * idf / self.norms[i]
         return scores
@@ -121,18 +130,19 @@ class SearchEngine:
         return [t for t, _ in sorted(profile.items(), key=lambda x: x[1], reverse=True)[:n]]
 
     def search_personalized(self, query, profile, model="bm25", k=10, alpha=0.7,
-                            expand=False, n_expand=3, pool=200):
+                            expand=False, n_expand=3, beta=0.3, pool=200):
         """
-        1) (option) expansion de la requête avec les n_expand premiers termes du profil ;
+        1) (option) expansion : les n_expand premiers termes du profil absents de la requête sont ajoutés
+           avec le poids beta (beta=1 : autant que les termes de la requête ; beta<1 : moins) ;
         2) classement de base (BM25 ou TF-IDF) sur les `pool` meilleurs documents ;
         3) reclassement : score = alpha * score_base_normalisé + (1 - alpha) * cosinus(profil, document).
         Sans profil, le résultat est identique à la recherche non personnalisée.
         """
         terms = Counter(tokenize(query))
+        extra = None
         if profile and expand:
-            for t in self.profile_terms(profile, n_expand):
-                terms[t] += 1
-        scores = self._score(terms, model)
+            extra = {t: beta for t in self.profile_terms(profile, n_expand) if t not in terms}
+        scores = self._score(terms, model, extra)
         base = sorted(scores.items(), key=lambda x: x[1], reverse=True)[:pool]
         if not profile or not base:
             return base[:k]

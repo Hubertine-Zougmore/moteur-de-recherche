@@ -10,6 +10,9 @@ evaluate.py - Évaluation du moteur (BM25 vs TF-IDF).
     Calcule P@5, P@10, R@10, MAP, nDCG@10, MRR et le temps de réponse moyen.
     Écrit results_par_requete.csv et affiche un tableau Markdown pour le rapport.
 
+Option :  ajoutez  --corpus data/corpus_v2.jsonl  à n'importe quelle commande pour changer de corpus.
+          ajoutez  --queries queries_v2.json  pour utiliser un autre fichier de requêtes et de jugements.
+
 Étape 3 (bonus) :  python evaluate.py --perso
     Évalue la personnalisation par simulation : 1 ou 2 documents pertinents servent de
     "clics passés" pour construire le profil, et on mesure le classement des autres
@@ -61,8 +64,12 @@ def run_perso(engine, queries):
     configs = {
         "Sans personnalisation": None,
         "Reclassement (alpha=0,7)": dict(alpha=0.7, expand=False),
-        "Reclassement + expansion": dict(alpha=0.7, expand=True),
+        "Reclassement + expansion (beta=1)": dict(alpha=0.7, expand=True, beta=1.0),
+        "Reclassement + expansion (beta=0,5)": dict(alpha=0.7, expand=True, beta=0.5),
+        "Reclassement + expansion (beta=0,3)": dict(alpha=0.7, expand=True, beta=0.3),
+        "Reclassement + expansion (beta=0,1)": dict(alpha=0.7, expand=True, beta=0.1),
     }
+    rows = []
     for n_clicks in (1, 2):
         agg = {c: {} for c in configs}
         used = 0
@@ -81,7 +88,10 @@ def run_perso(engine, queries):
                 else:
                     res = engine.search_personalized(q["query"], profile, "bm25", 100 + n_clicks, **cfg)
                 ranked = [engine.docs[i]["title"] for i, _ in res if i not in clicked_set][:100]
-                for key, v in metrics(ranked, rest).items():
+                m_ = metrics(ranked, rest)
+                rows.append({"clics": n_clicks, "requete": q["id"], "configuration": name,
+                             **{k_: round(v_, 4) for k_, v_ in m_.items()}})
+                for key, v in m_.items():
                     agg[name][key] = agg[name].get(key, 0) + v
         print(f"\n### {n_clicks} clic(s) simulé(s) - {used} requêtes évaluables\n")
         if not used:
@@ -93,10 +103,20 @@ def run_perso(engine, queries):
             a = {k: v / used for k, v in agg[name].items()}
             print(f"| {name} | {a['P@10']:.3f} | {a['R@10']:.3f} | {a['AP']:.3f} | {a['nDCG@10']:.3f} |")
 
+    if rows:
+        with open("results_perso_par_requete.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+        print("\nDétail par requête : results_perso_par_requete.csv")
+
 
 def main():
-    engine = SearchEngine(load_corpus("data/corpus.jsonl"))
-    with open("queries.json", encoding="utf-8") as f:
+    corpus_path = sys.argv[sys.argv.index("--corpus") + 1] if "--corpus" in sys.argv else "data/corpus.jsonl"
+    engine = SearchEngine(load_corpus(corpus_path))
+    print(f"Corpus : {corpus_path} ({len(engine.docs)} documents)")
+    queries_path = sys.argv[sys.argv.index("--queries") + 1] if "--queries" in sys.argv else "queries.json"
+    with open(queries_path, encoding="utf-8") as f:
         queries = json.load(f)
     titles_in_corpus = {norm(d["title"]) for d in engine.docs}
 

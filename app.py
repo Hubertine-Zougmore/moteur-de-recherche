@@ -46,7 +46,9 @@ with st.sidebar:
     alpha = st.slider("Poids de la requête (α)", 0.3, 1.0, 0.7, 0.05, disabled=not perso,
                       help="Score final = α × score de la requête + (1 − α) × similarité avec votre profil")
     expand = st.checkbox("Étendre la requête avec le profil", value=False, disabled=not perso)
-    st.caption("Cliquez sur «  Intéressant » sous un résultat pour construire votre profil.")
+    beta = st.slider("Poids des termes ajoutés (β)", 0.1, 1.0, 0.3, 0.05, disabled=not (perso and expand),
+                     help="Les termes du profil ajoutés à la requête comptent β fois un terme de la requête")
+    st.caption("Cliquez sur « Intéressant » sous un résultat pour construire votre profil.")
     if st.session_state.profile:
         st.write("**Votre profil :**")
         for i in st.session_state.profile:
@@ -65,7 +67,7 @@ if query.strip():
     profile = engine.build_profile(st.session_state.profile) if (perso and st.session_state.profile) else None
     t0 = time.perf_counter()
     if profile:
-        results = engine.search_personalized(query, profile, model, k, alpha=alpha, expand=expand)
+        results = engine.search_personalized(query, profile, model, k, alpha=alpha, expand=expand, beta=beta)
     else:
         results = engine.search(query, model=model, k=k)
     elapsed = (time.perf_counter() - t0) * 1000

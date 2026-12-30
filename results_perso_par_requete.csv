@@ -1,0 +1,145 @@
+clics,requete,configuration,P@5,P@10,R@10,AP,nDCG@10,RR
+1,q1,Sans personnalisation,0.4,0.3,1.0,0.4333,0.6338,0.5
+1,q1,"Reclassement (alpha=0,7)",0.4,0.3,1.0,0.4333,0.6338,0.5
+1,q1,Reclassement + expansion (beta=1),0.4,0.2,0.6667,0.3354,0.4162,0.3333
+1,q1,"Reclassement + expansion (beta=0,5)",0.4,0.3,1.0,0.4206,0.5932,0.3333
+1,q1,"Reclassement + expansion (beta=0,3)",0.6,0.3,1.0,0.5333,0.6797,0.5
+1,q1,"Reclassement + expansion (beta=0,1)",0.4,0.3,1.0,0.5556,0.6979,0.5
+1,q2,Sans personnalisation,0.4,0.6,0.75,0.5528,0.681,1.0
+1,q2,"Reclassement (alpha=0,7)",0.8,0.6,0.75,0.5878,0.6458,0.5
+1,q2,Reclassement + expansion (beta=1),0.4,0.4,0.5,0.5156,0.57,1.0
+1,q2,"Reclassement + expansion (beta=0,5)",0.6,0.4,0.5,0.5627,0.5902,1.0
+1,q2,"Reclassement + expansion (beta=0,3)",0.6,0.5,0.625,0.6078,0.6736,1.0
+1,q2,"Reclassement + expansion (beta=0,1)",0.6,0.6,0.75,0.6476,0.7534,1.0
+1,q3,Sans personnalisation,0.8,0.5,1.0,0.8767,0.9512,1.0
+1,q3,"Reclassement (alpha=0,7)",0.8,0.5,1.0,0.8767,0.9512,1.0
+1,q3,Reclassement + expansion (beta=1),0.8,0.5,1.0,0.9667,0.9896,1.0
+1,q3,"Reclassement + expansion (beta=0,5)",0.8,0.5,1.0,0.9667,0.9896,1.0
+1,q3,"Reclassement + expansion (beta=0,3)",0.8,0.5,1.0,0.9267,0.9747,1.0
+1,q3,"Reclassement + expansion (beta=0,1)",0.8,0.5,1.0,0.9267,0.9747,1.0
+1,q4,Sans personnalisation,0.8,0.9,0.8182,0.8181,0.89,1.0
+1,q4,"Reclassement (alpha=0,7)",1.0,0.9,0.8182,0.8708,0.9266,1.0
+1,q4,Reclassement + expansion (beta=1),0.4,0.2,0.1818,0.4172,0.3149,1.0
+1,q4,"Reclassement + expansion (beta=0,5)",0.4,0.2,0.1818,0.4572,0.3301,1.0
+1,q4,"Reclassement + expansion (beta=0,3)",0.4,0.5,0.4545,0.5334,0.5366,1.0
+1,q4,"Reclassement + expansion (beta=0,1)",0.8,0.6,0.5455,0.7789,0.7116,1.0
+1,q5,Sans personnalisation,0.4,0.3,0.6,0.3561,0.4365,0.3333
+1,q5,"Reclassement (alpha=0,7)",0.4,0.3,0.6,0.3539,0.4365,0.3333
+1,q5,Reclassement + expansion (beta=1),0.0,0.1,0.2,0.122,0.107,0.125
+1,q5,"Reclassement + expansion (beta=0,5)",0.0,0.2,0.4,0.1599,0.2111,0.1429
+1,q5,"Reclassement + expansion (beta=0,3)",0.2,0.2,0.4,0.2006,0.2333,0.2
+1,q5,"Reclassement + expansion (beta=0,1)",0.4,0.3,0.6,0.2675,0.3794,0.25
+1,q6,Sans personnalisation,0.2,0.2,0.3333,0.1548,0.2468,0.3333
+1,q6,"Reclassement (alpha=0,7)",0.2,0.2,0.3333,0.2796,0.4035,1.0
+1,q6,Reclassement + expansion (beta=1),0.4,0.2,0.3333,0.453,0.4935,1.0
+1,q6,"Reclassement + expansion (beta=0,5)",0.4,0.3,0.5,0.462,0.581,1.0
+1,q6,"Reclassement + expansion (beta=0,3)",0.4,0.3,0.5,0.4618,0.5846,1.0
+1,q6,"Reclassement + expansion (beta=0,1)",0.2,0.3,0.5,0.3254,0.4892,1.0
+1,q7,Sans personnalisation,0.0,0.3,0.6,0.2457,0.3132,0.1429
+1,q7,"Reclassement (alpha=0,7)",0.0,0.2,0.4,0.2168,0.2091,0.125
+1,q7,Reclassement + expansion (beta=1),0.0,0.1,0.2,0.1208,0.1131,0.1429
+1,q7,"Reclassement + expansion (beta=0,5)",0.0,0.2,0.4,0.1502,0.2111,0.1429
+1,q7,"Reclassement + expansion (beta=0,3)",0.0,0.1,0.2,0.1595,0.1208,0.1667
+1,q7,"Reclassement + expansion (beta=0,1)",0.0,0.2,0.4,0.2085,0.2091,0.125
+1,q8,Sans personnalisation,0.4,0.5,0.8333,0.4884,0.6156,0.5
+1,q8,"Reclassement (alpha=0,7)",0.4,0.5,0.8333,0.5565,0.642,0.5
+1,q8,Reclassement + expansion (beta=1),0.4,0.3,0.5,0.5043,0.5617,1.0
+1,q8,"Reclassement + expansion (beta=0,5)",0.6,0.5,0.8333,0.5236,0.6422,0.5
+1,q8,"Reclassement + expansion (beta=0,3)",0.6,0.5,0.8333,0.5787,0.6645,0.5
+1,q8,"Reclassement + expansion (beta=0,1)",0.8,0.5,0.8333,0.6479,0.6851,0.5
+1,q9,Sans personnalisation,0.6,0.4,0.5714,0.5297,0.6685,1.0
+1,q9,"Reclassement (alpha=0,7)",0.6,0.4,0.5714,0.5397,0.6685,1.0
+1,q9,Reclassement + expansion (beta=1),0.0,0.2,0.2857,0.1605,0.1744,0.1429
+1,q9,"Reclassement + expansion (beta=0,5)",0.2,0.3,0.4286,0.2795,0.3581,0.5
+1,q9,"Reclassement + expansion (beta=0,3)",0.6,0.4,0.5714,0.4002,0.516,0.5
+1,q9,"Reclassement + expansion (beta=0,1)",0.6,0.4,0.5714,0.5516,0.6685,1.0
+1,q10,Sans personnalisation,0.2,0.1,0.3333,0.3725,0.4693,1.0
+1,q10,"Reclassement (alpha=0,7)",0.2,0.1,0.3333,0.381,0.4693,1.0
+1,q10,Reclassement + expansion (beta=1),0.2,0.1,0.3333,0.3846,0.4693,1.0
+1,q10,"Reclassement + expansion (beta=0,5)",0.2,0.1,0.3333,0.3846,0.4693,1.0
+1,q10,"Reclassement + expansion (beta=0,3)",0.2,0.1,0.3333,0.3846,0.4693,1.0
+1,q10,"Reclassement + expansion (beta=0,1)",0.2,0.1,0.3333,0.381,0.4693,1.0
+1,q11,Sans personnalisation,1.0,0.6,0.75,0.8483,0.8256,1.0
+1,q11,"Reclassement (alpha=0,7)",0.8,0.7,0.875,0.833,0.891,1.0
+1,q11,Reclassement + expansion (beta=1),0.6,0.6,0.75,0.5562,0.6242,0.5
+1,q11,"Reclassement + expansion (beta=0,5)",0.6,0.6,0.75,0.683,0.7426,1.0
+1,q11,"Reclassement + expansion (beta=0,3)",0.8,0.6,0.75,0.7696,0.7937,1.0
+1,q11,"Reclassement + expansion (beta=0,1)",1.0,0.6,0.75,0.8684,0.8359,1.0
+1,q12,Sans personnalisation,0.6,0.5,0.8333,0.5864,0.7463,1.0
+1,q12,"Reclassement (alpha=0,7)",0.6,0.5,0.8333,0.6962,0.8138,1.0
+1,q12,Reclassement + expansion (beta=1),0.8,0.4,0.6667,0.8012,0.7751,1.0
+1,q12,"Reclassement + expansion (beta=0,5)",0.8,0.5,0.8333,0.7815,0.853,1.0
+1,q12,"Reclassement + expansion (beta=0,3)",0.6,0.5,0.8333,0.7679,0.8481,1.0
+1,q12,"Reclassement + expansion (beta=0,1)",0.6,0.5,0.8333,0.7629,0.8481,1.0
+2,q1,Sans personnalisation,0.2,0.2,1.0,0.2778,0.4911,0.3333
+2,q1,"Reclassement (alpha=0,7)",0.2,0.2,1.0,0.2917,0.5,0.3333
+2,q1,Reclassement + expansion (beta=1),0.2,0.2,1.0,0.3929,0.5912,0.5
+2,q1,"Reclassement + expansion (beta=0,5)",0.2,0.2,1.0,0.3929,0.5912,0.5
+2,q1,"Reclassement + expansion (beta=0,3)",0.2,0.2,1.0,0.3929,0.5912,0.5
+2,q1,"Reclassement + expansion (beta=0,1)",0.2,0.2,1.0,0.3095,0.511,0.3333
+2,q2,Sans personnalisation,0.4,0.5,0.7143,0.5271,0.6543,1.0
+2,q2,"Reclassement (alpha=0,7)",0.6,0.5,0.7143,0.6119,0.7081,1.0
+2,q2,Reclassement + expansion (beta=1),0.6,0.4,0.5714,0.5544,0.6223,1.0
+2,q2,"Reclassement + expansion (beta=0,5)",0.6,0.5,0.7143,0.6002,0.7081,1.0
+2,q2,"Reclassement + expansion (beta=0,3)",0.6,0.5,0.7143,0.5397,0.6066,0.5
+2,q2,"Reclassement + expansion (beta=0,1)",0.6,0.5,0.7143,0.6119,0.7081,1.0
+2,q3,Sans personnalisation,0.8,0.4,1.0,0.8042,0.9047,1.0
+2,q3,"Reclassement (alpha=0,7)",0.8,0.4,1.0,0.8042,0.9047,1.0
+2,q3,Reclassement + expansion (beta=1),0.8,0.4,1.0,0.8875,0.9558,1.0
+2,q3,"Reclassement + expansion (beta=0,5)",0.8,0.4,1.0,0.8875,0.9558,1.0
+2,q3,"Reclassement + expansion (beta=0,3)",0.8,0.4,1.0,0.8875,0.9558,1.0
+2,q3,"Reclassement + expansion (beta=0,1)",0.8,0.4,1.0,0.8875,0.9558,1.0
+2,q4,Sans personnalisation,0.8,0.8,0.8,0.7733,0.7975,1.0
+2,q4,"Reclassement (alpha=0,7)",0.8,0.6,0.6,0.7458,0.6995,1.0
+2,q4,Reclassement + expansion (beta=1),0.6,0.5,0.5,0.613,0.6118,1.0
+2,q4,"Reclassement + expansion (beta=0,5)",0.8,0.5,0.5,0.6963,0.6332,1.0
+2,q4,"Reclassement + expansion (beta=0,3)",0.8,0.5,0.5,0.7024,0.6332,1.0
+2,q4,"Reclassement + expansion (beta=0,1)",0.8,0.6,0.6,0.7336,0.6995,1.0
+2,q5,Sans personnalisation,0.4,0.3,0.75,0.4242,0.5024,0.3333
+2,q5,"Reclassement (alpha=0,7)",0.6,0.3,0.75,0.4833,0.5654,0.5
+2,q5,Reclassement + expansion (beta=1),0.0,0.1,0.25,0.167,0.1232,0.125
+2,q5,"Reclassement + expansion (beta=0,5)",0.2,0.3,0.75,0.252,0.3814,0.2
+2,q5,"Reclassement + expansion (beta=0,3)",0.2,0.3,0.75,0.2908,0.4256,0.3333
+2,q5,"Reclassement + expansion (beta=0,1)",0.2,0.3,0.75,0.3924,0.5155,0.5
+2,q6,Sans personnalisation,0.0,0.1,0.2,0.0817,0.1131,0.1429
+2,q6,"Reclassement (alpha=0,7)",0.0,0.1,0.2,0.1089,0.1208,0.1667
+2,q6,Reclassement + expansion (beta=1),0.2,0.3,0.6,0.4174,0.5621,1.0
+2,q6,"Reclassement + expansion (beta=0,5)",0.2,0.3,0.6,0.3985,0.5621,1.0
+2,q6,"Reclassement + expansion (beta=0,3)",0.2,0.2,0.4,0.3582,0.4522,1.0
+2,q6,"Reclassement + expansion (beta=0,1)",0.0,0.2,0.4,0.172,0.2339,0.1667
+2,q7,Sans personnalisation,0.0,0.3,0.75,0.2079,0.3605,0.1429
+2,q7,"Reclassement (alpha=0,7)",0.0,0.1,0.25,0.1663,0.1232,0.125
+2,q7,Reclassement + expansion (beta=1),0.0,0.1,0.25,0.1086,0.1391,0.1667
+2,q7,"Reclassement + expansion (beta=0,5)",0.2,0.1,0.25,0.1303,0.151,0.2
+2,q7,"Reclassement + expansion (beta=0,3)",0.2,0.1,0.25,0.1571,0.1681,0.25
+2,q7,"Reclassement + expansion (beta=0,1)",0.2,0.1,0.25,0.1911,0.1681,0.25
+2,q8,Sans personnalisation,0.4,0.4,0.8,0.399,0.5208,0.3333
+2,q8,"Reclassement (alpha=0,7)",0.4,0.5,1.0,0.43,0.6031,0.25
+2,q8,Reclassement + expansion (beta=1),0.0,0.2,0.4,0.2432,0.205,0.125
+2,q8,"Reclassement + expansion (beta=0,5)",0.2,0.4,0.8,0.3236,0.4532,0.25
+2,q8,"Reclassement + expansion (beta=0,3)",0.2,0.5,1.0,0.4024,0.585,0.25
+2,q8,"Reclassement + expansion (beta=0,1)",0.4,0.5,1.0,0.43,0.6031,0.25
+2,q9,Sans personnalisation,0.4,0.3,0.5,0.4329,0.589,1.0
+2,q9,"Reclassement (alpha=0,7)",0.4,0.3,0.5,0.4444,0.5846,1.0
+2,q9,Reclassement + expansion (beta=1),0.4,0.3,0.5,0.4439,0.581,1.0
+2,q9,"Reclassement + expansion (beta=0,5)",0.4,0.2,0.3333,0.4301,0.4935,1.0
+2,q9,"Reclassement + expansion (beta=0,3)",0.4,0.3,0.5,0.4389,0.581,1.0
+2,q9,"Reclassement + expansion (beta=0,1)",0.4,0.3,0.5,0.4402,0.5846,1.0
+2,q10,Sans personnalisation,0.2,0.1,0.5,0.5,0.6131,1.0
+2,q10,"Reclassement (alpha=0,7)",0.2,0.1,0.5,0.5,0.6131,1.0
+2,q10,Reclassement + expansion (beta=1),0.2,0.1,0.5,0.125,0.2641,0.25
+2,q10,"Reclassement + expansion (beta=0,5)",0.2,0.1,0.5,0.25,0.3869,0.5
+2,q10,"Reclassement + expansion (beta=0,3)",0.2,0.1,0.5,0.5,0.6131,1.0
+2,q10,"Reclassement + expansion (beta=0,1)",0.2,0.1,0.5,0.5,0.6131,1.0
+2,q11,Sans personnalisation,0.8,0.6,0.8571,0.8118,0.8752,1.0
+2,q11,"Reclassement (alpha=0,7)",0.8,0.6,0.8571,0.7878,0.8665,1.0
+2,q11,Reclassement + expansion (beta=1),0.4,0.4,0.5714,0.5104,0.5586,1.0
+2,q11,"Reclassement + expansion (beta=0,5)",0.6,0.5,0.7143,0.5619,0.6658,1.0
+2,q11,"Reclassement + expansion (beta=0,3)",0.6,0.5,0.7143,0.6417,0.709,1.0
+2,q11,"Reclassement + expansion (beta=0,1)",0.6,0.6,0.8571,0.733,0.839,1.0
+2,q12,Sans personnalisation,0.6,0.5,1.0,0.6593,0.8365,1.0
+2,q12,"Reclassement (alpha=0,7)",0.6,0.5,1.0,0.8083,0.927,1.0
+2,q12,Reclassement + expansion (beta=1),0.6,0.4,0.8,0.5978,0.742,1.0
+2,q12,"Reclassement + expansion (beta=0,5)",0.6,0.4,0.8,0.7076,0.7756,1.0
+2,q12,"Reclassement + expansion (beta=0,3)",0.6,0.5,1.0,0.8262,0.9331,1.0
+2,q12,"Reclassement + expansion (beta=0,1)",0.6,0.5,1.0,0.8393,0.9428,1.0
