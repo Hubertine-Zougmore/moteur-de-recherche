@@ -42,7 +42,7 @@ def tokenize(text):
     return out
 
 
-def load_corpus(path="data/corpus.jsonl"):
+def load_corpus(path="data/corpus_v2.jsonl"):
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 

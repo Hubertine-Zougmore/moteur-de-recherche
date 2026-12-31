@@ -13,7 +13,7 @@ st.set_page_config(page_title="Moteur de recherche - Burkina Faso", page_icon="ð
 
 @st.cache_resource(show_spinner="Construction de l'index...")
 def get_engine():
-    return SearchEngine(load_corpus("data/corpus.jsonl"))
+    return SearchEngine(load_corpus("data/corpus_v2.jsonl"))
 
 
 engine = get_engine()
